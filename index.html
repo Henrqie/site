@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #0b0b0b;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+}
+
+/* Névoa lilás fofinha */
+.fog {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(130,0,200,0.1), transparent 70%);
+  top: -50%;
+  left: -50%;
+  animation: drift 60s linear infinite;
+  z-index: 0;
+}
+
+@keyframes drift {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(50px, -50px); }
+  100% { transform: translate(0,0); }
+}
+
+/* Botão Abrir Carta */
+.open-btn {
+  background-color: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 16px 30px;
+  border-radius: 40px;
+  font-size: 1.2em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+  transition: all 0.3s ease;
+  z-index: 3;
+  position: relative;
+}
+
+.open-btn:hover {
+  background-color: #e63b5c;
+  transform: scale(1.05);
+}
+
+/* Carta */
+.envelope {
+  position: relative;
+  width: 360px;
+  max-width: 90vw;
+  height: 240px;
+  max-height: 70vh;
+  perspective: 1200px;
+  cursor: pointer;
+  z-index: 2;
+  display: none;
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
+/* Aba triangular do envelope */
+.flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-bottom: 100px solid #7e3ff2;
+  top: 0;
+  left: 0;
+  transform-origin: top center;
+  border-radius: 0 0 15% 15% / 0 0 100% 100%;
+  transition: transform 1s ease-in-out;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* Corpo do envelope limpo */
+.body {
+  position: absolute;
+  top: 100px;
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(145deg, #8a42e0, #b97ff5);
+  border-radius: 0 0 12px 12px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.3);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 10px;
+  transform-style: preserve-3d;
+}
+
+/* Mensagem */
+.message {
+  width: 100%;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  overflow-y: auto;
+  max-height: 120px;
+  padding-right: 5px;
+  color: #fff;
+}
+
+/* Scroll estilizado */
+.message::-webkit-scrollbar {
+  width: 5px;
+}
+
+.message::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+/* Abrir carta */
+.envelope.open .flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope.open .message {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+/* Linha de dobra da carta */
+.body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-50%);
+  box-shadow: 0 0 2px rgba(255,255,255,0.2);
+}
+
+/* Morcegos, lua e estrelas fofas */
+.bat, .moon, .star {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bat {
+  width: 20px;
+  height: 12px;
+  background: #3a0ca3;
+  clip-path: polygon(50% 0%, 60% 30%, 90% 30%, 70% 50%, 80% 70%, 50% 55%, 20% 70%, 30% 50%, 10% 30%, 40% 30%);
+  animation: fly linear infinite;
+  opacity: 0.7;
+}
+
+.moon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #f5f3f7;
+  box-shadow: 0 0 15px rgba(245,243,247,0.7);
+}
+
+.star {
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #fff;
+  opacity: 0.8;
+}
+
+@keyframes fly {
+  0% { transform: translateX(-50px) translateY(0) rotate(0deg); }
+  50% { transform: translateX(100vw) translateY(-20px) rotate(15deg); }
+  100% { transform: translateX(200vw) translateY(0) rotate(0deg); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .open-btn { font-size: 1em; padding: 14px 28px; }
+  .envelope { width: 80vw; height: auto; max-height: 60vh; }
+  .flap { border-left: 40vw solid transparent; border-right: 40vw solid transparent; border-bottom: 25vw solid #7e3ff2; }
+  .body { top: 25vw; height: 35vw; border-radius: 0 0 10px 10px; padding: 8px; }
+  .message { max-height: 90%; font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  .open-btn { font-size: 0.9em; padding: 12px 24px; }
+  .envelope { width: 90vw; height: auto; max-height: 70vh; }
+  .flap { border-left: 45vw solid transparent; border-right: 45vw solid transparent; border-bottom: 30vw solid #7e3ff2; }
+  .body { top: 30vw; height: 40vw; padding: 6px; }
+  .message { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+
+<button class="open-btn" id="openBtn">💌 Abrir Carta</button>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="body">
+    <div class="message">
+      Ei, respira um pouco.<br><br>
+      Às vezes as coisas podem parecer um pouco conturbadas, mas a vida só está te guiando pelo caminho certo, mesmo que pareça o contrário. Tudo importa mais do que você imagina.<br><br>
+      Mesmo quando o caminho parece incerto, o mundo continua a seu favor de formas que você nem imagina.<br><br>
+      Só fiz isso pra melhorar seu dia e te lembrar que você é incrível, e que eu sempre estarei aqui pra te ajudar, viu?<br><br>
+      Não esquece que o destino está com você também ❤️
+    </div>
+  </div>
+</div>
+
+<script>
+const openBtn = document.getElementById("openBtn");
+const envelope = document.getElementById("envelope");
+
+// Abrir carta ao clicar no botão
+openBtn.addEventListener("click", () => {
+  openBtn.style.display = "none";
+  envelope.style.display = "block";
+  setTimeout(() => envelope.classList.add("open"), 50);
+});
+
+// Morcegos
+function createBat() {
+  const bat = document.createElement('div');
+  bat.classList.add('bat');
+  bat.style.top = Math.random() * 80 + "vh";
+  bat.style.left = -50 + "px";
+  bat.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(bat);
+  setTimeout(() => bat.remove(), 10000);
+}
+
+// Estrelas
+function createStar() {
+  const star = document.createElement('div');
+  star.classList.add('star');
+  star.style.top = Math.random() * 90 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 15000);
+}
+
+// Lua fixa
+function createMoon() {
+  const moon = document.createElement('div');
+  moon.classList.add('moon');
+  moon.style.top = "5vh";
+  moon.style.left = "80vw";
+  document.body.appendChild(moon);
+}
+
+createMoon();
+setInterval(createBat, 1000);
+setInterval(createStar, 800);
+</script>
+</body>
+</html>
